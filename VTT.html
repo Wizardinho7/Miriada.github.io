@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игровой стол для НРИ</title>
+    <link rel="stylesheet" href="stylesVTT.css">
+</head>
+<body>
+<nav class="top-navbar">
+    <div class="logo">НРИ Мастерская </div>
+    
+    <div class="nav-links">
+        <a href="../main_page/main.html">Главная</a>
+        <a href="#">Персонажи</a>
+        <a href="#">Кампании</a>
+        <a href="#">Настройки</a>
+    </div>
+</nav>
+
+<div class="main-container">
+    <div class="game-board">
+        <div class="map-viewport" id="map-viewport">
+            <div class="map-container" id="map-container">
+                <div class="map-background" id="map-background"></div>
+                <!-- Токены будут добавляться сюда -->
+            </div>
+        </div>
+        
+        <div class="zoom-controls">
+            <button class="zoom-button" id="zoom-in">+</button>
+            <button class="zoom-button" id="zoom-out">-</button>
+            <div class="zoom-display" id="zoom-level">100%</div>
+            <button class="reset-view" id="reset-view">Сброс</button>
+        </div>
+    </div>
+
+    <div class="control-navbar">
+        <div class="control-tabs">
+            <div class="control-tab active" data-tab="dice">Броски</div>
+            <div class="control-tab" data-tab="tokens">Токены</div>
+            <div class="control-tab" data-tab="maps">Карты</div>
+            <div class="control-tab" data-tab="notes">Заметки</div>
+        </div>
+
+        <div class="control-content">
+            <div class="control-section active" id="dice-section">
+                <h3 class="section-title">Бросок костей</h3>
+                <div class="dice-roller">
+                    <button class="dice-button" data-dice="d4">d4</button>
+                    <button class="dice-button" data-dice="d6">d6</button>
+                    <button class="dice-button" data-dice="d8">d8</button>
+                    <button class="dice-button" data-dice="d10">d10</button>
+                    <button class="dice-button" data-dice="d12">d12</button>
+                    <button class="dice-button" data-dice="d20">d20</button>
+                    <button class="dice-button" data-dice="d100">d100</button>
+                    <button class="dice-button" data-dice="custom">Свой</button>
+                    <div class="dice-result" id="dice-result">Результат броска</div>
+                </div>
+                <div class="form-group">
+                    <label for="custom-dice">Свой бросок (например: 2d6+3)</label>
+                    <input type="text" id="custom-dice" placeholder="2d6+3">
+                </div>
+                <button class="button" id="roll-custom">Бросить</button>
+            </div>
+
+            <div class="control-section" id="tokens-section">
+                <h3 class="section-title">Управление токенами</h3>
+                <div class="form-group">
+                    <label for="token-name">Имя токена</label>
+                    <input type="text" id="token-name" placeholder="Введите имя">
+                </div>
+
+                <div class="form-group">
+                    <label for="token-size">Размер токена</label>
+                    <input type="range" id="token-size" min="20" max="100" value="40">
+                    <span id="token-size-value">40px</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Тип токена</label>
+                    <div class="token-type-selector">
+                        <input type="radio" id="token-type-color" name="token-type" value="color" checked>
+                        <label for="token-type-color">Цвет</label>
+                        <input type="radio" id="token-type-image" name="token-type" value="image">
+                        <label for="token-type-image">Изображение</label>
+                    </div>
+                </div>
+
+                <div class="form-group token-color-group">
+                    <label for="token-color">Цвет токена</label>
+                    <input type="color" id="token-color" value="#e94560">
+                </div>
+
+                <div class="form-group token-image-group" style="display: none;">
+                    <label for="token-image">Изображение токена</label>
+                    <input type="file" id="token-image" accept="image/*">
+                    <div class="image-preview" id="token-image-preview"></div>
+                </div>
+
+                <button class="button" id="add-token">Добавить токен</button>
+
+                
+                <div class="label-controls">
+                    <div class="label-toggle">
+                        <input type="checkbox" id="show-labels" checked>
+                        <label for="show-labels">Показывать подписи токенов</label>
+                    </div>
+                </div>
+                
+
+                <h4 class="section-title">Список токенов</h4>
+                <div class="token-list" id="token-list">
+                    <!-- Токены будут добавляться сюда -->
+                </div>
+            </div>
+
+            <div class="control-section" id="maps-section">
+                <h3 class="section-title">Управление картами</h3>
+                <div class="form-group">
+                    <label for="map-upload">Загрузить карту</label>
+                    <input type="file" id="map-upload" accept="image/*">
+                </div>
+                
+                <div class="scaling-controls">
+                    <label>Режим отображения:</label>
+                    <div class="scaling-options">
+                        <button class="scaling-option active" data-scaling="cover">Обрезать (Cover)</button>
+                        <button class="scaling-option" data-scaling="contain">Вписать (Contain)</button>
+                        <button class="scaling-option" data-scaling="stretch">Растянуть</button>
+                    </div>
+                    <div class="image-info" id="image-info">
+                        Размер: не задан
+                    </div>
+                </div>
+
+                <div class="grid-toggle">
+                    <input type="checkbox" id="show-grid" class="checkbox" checked>
+                    <label for="show-grid">Показать сетку</label>
+                </div>
+                <div class="map-actions">
+                    <button class="button" id="clear-map">Очистить карту</button>
+                    <button class="button" id="save-map">Сохранить карту</button>
+                </div>
+                <h4 class="section-title">Предпросмотр</h4>
+                <div class="map-preview">
+                    Загруженная карта появится здесь
+                </div>
+            </div>
+
+            <div class="control-section" id="notes-section">
+                <h3 class="section-title">Заметки мастера</h3>
+                <div class="form-group">
+                    <label for="note-title">Заголовок заметки</label>
+                    <input type="text" id="note-title" placeholder="Введите заголовок">
+                </div>
+                <div class="form-group">
+                    <label for="note-content">Содержание заметки</label>
+                    <textarea id="note-content" rows="5" placeholder="Введите текст заметки"></textarea>
+                </div>
+                <button class="button" id="save-note">Сохранить заметку</button>
+
+                <h4 class="section-title">Сохраненные заметки</h4>
+                <div class="token-list" id="notes-list">
+                    <!-- Заметки будут добавляться сюда -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно редактирования токена -->
+<div class="modal-overlay" id="edit-token-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">Редактирование токена</h3>
+            <button class="modal-close" id="close-edit-modal">&times;</button>
+        </div>
+        
+        <div class="form-group">
+            <label for="edit-token-name">Имя токена</label>
+            <input type="text" id="edit-token-name" placeholder="Введите имя">
+        </div>
+
+        <div class="form-group">
+            <label for="edit-token-size">Размер токена</label>
+            <input type="range" id="edit-token-size" min="20" max="100" value="40">
+            <span id="edit-token-size-value">40px</span>
+        </div>
+
+        <div class="form-group">
+            <label>Основное состояние</label>
+            <div class="available-statuses">
+                <div class="status-option active" data-status="healthy">Здоров</div>
+                <div class="status-option" data-status="wounded">Ранен</div>
+                <div class="status-option" data-status="unconscious">Без сознания</div>
+                <div class="status-option dead" data-status="dead">Мёртв</div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Дополнительные эффекты</label>
+            <div class="available-statuses">
+                <div class="status-option" data-effect="prone">Ничком</div>
+                <div class="status-option poisoned" data-effect="poisoned">Отравлен</div>
+                <div class="status-option" data-effect="blessed">Благословение</div>
+                <div class="status-option" data-effect="cursed">Проклятие</div>
+            </div>
+            <div class="status-effects" id="active-effects">
+                <!-- Активные эффекты будут добавляться сюда -->
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Показатели</label>
+            <div class="health-numbers">
+                <span>ХП: </span>
+                <input type="number" id="edit-token-hp" min="0" max="999" value="50">
+                <span>/</span>
+                <input type="number" id="edit-token-max-hp" min="1" max="999" value="50">
+            </div>
+            <div class="health-bar">
+                <div class="health-fill" id="health-fill" style="width: 100%;"></div>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <button class="quick-action" id="take-damage">Нанести урон</button>
+            <button class="quick-action" id="heal-damage">Исцелить</button>
+            <button class="quick-action" id="add-effect">Добавить эффект</button>
+            <button class="quick-action" id="clear-effects">Сбросить эффекты</button>
+        </div>
+
+        <div class="form-group">
+            <label>Превью токена</label>
+            <div class="token-preview-large" id="token-preview-large">
+                <!-- Превью будет обновляться здесь -->
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button class="button" id="save-token-changes">Сохранить изменения</button>
+            <button class="button" style="background-color: #e94560;" id="delete-token-confirm">Удалить токен</button>
+        </div>
+    </div>
+</div>
+
+<script src="scriptVTT.js"></script>
+</body>
+</html>
